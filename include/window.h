@@ -11,17 +11,13 @@ public:
 
     ~Window();
 
-    Window(const Window &) = delete;
-    Window(Window &&) = delete;
-    Window &operator =(const Window &) = delete;
-    Window &operator =(Window &&) = delete;
-
     void focus(int interval = 0) const;
     void poll_events() const;
 
     bool is_open() const;
 
     void swap_buffers();
+    void set_title(const std::string &title);
 
     const auto handle() const {
         return window_;

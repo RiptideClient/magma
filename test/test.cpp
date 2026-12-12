@@ -10,13 +10,13 @@
 #include "glfw_context.h"
 
 struct Context {
-    Context(const magma::Window &window)
-        : window(std::move(window))
+    Context(const magma::Window &win)
+        : window(std::move(win))
     {}
 
     unsigned int shader_program;
     unsigned int vao;
-    const magma::Window &window;
+    magma::Window window;
 
     unsigned int uniform_transform;
 };
@@ -206,7 +206,7 @@ void update_fps(Context* context) {
 
         char title_buffer[128];
         sprintf(title_buffer, "Cube (%.1f FPS)", fps);
-        glfwSetWindowTitle(context->window.handle(), title_buffer);
+        context->window.set_title(title_buffer);
 
         last_update_time = now;
         frames_since_last_update = 0;

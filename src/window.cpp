@@ -31,6 +31,11 @@ void Window::focus(int interval) const
     glfwSwapInterval(interval);
 }
 
+void Window::poll_events() const
+{
+    glfwPollEvents();
+}
+
 bool Window::is_open() const
 {
     return !glfwWindowShouldClose(window_);
@@ -41,9 +46,9 @@ void Window::swap_buffers()
     glfwSwapBuffers(window_);
 }
 
-void Window::poll_events() const
+void Window::set_title(const std::string &title)
 {
-    glfwPollEvents();
+    glfwSetWindowTitle(window_, title.c_str());
 }
 
 } // namespace magma
