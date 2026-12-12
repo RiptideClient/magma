@@ -11,7 +11,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_library(magma
-    src/test.cpp
+    src/window.cpp
+    src/glfw_context.cpp
 )
 add_library(magma::magma ALIAS magma)
 
@@ -40,4 +41,16 @@ install(EXPORT magma_targets
     FILE magma-targets.cmake
     NAMESPACE magma::
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/magma
+)
+
+find_package(OpenGL REQUIRED)
+find_package(GLEW REQUIRED)
+find_package(glfw3 CONFIG REQUIRED)
+
+target_link_libraries(magma
+    PUBLIC
+        OpenGL::GL
+        GLEW::GLEW
+    PRIVATE
+        glfw
 )
