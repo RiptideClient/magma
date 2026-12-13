@@ -1,11 +1,9 @@
-#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
 
 #include "matrix.h"
-
 #include "window.h"
 #include "glfw_context.h"
 
@@ -232,12 +230,12 @@ void render(Context* context) {
 
     glUseProgram(context->shader_program);
 
-    struct mat4f transform = mat4f_identity;
-    transform = mat4f_multiply(transform, mat4f_perspective());
-    transform = mat4f_multiply(transform, mat4f_translation(0, 0, -3));
-    transform = mat4f_multiply(transform, mat4f_rotate_x(0.15 * pi));
-    transform = mat4f_multiply(transform, mat4f_rotate_y(2 * pi * animation(4)));
-    glUniformMatrix4fv(context->uniform_transform, 1, GL_FALSE, mat4f_gl(&transform));
+    magma::Matrix4 transform = magma::matrix4_identity;
+    transform = transform * magma::matrix4_perspective();
+    transform = transform * transform.translation(0, 0, -3);
+    transform = transform * transform.rotate_x(0.15 * std::numbers::pi);
+    transform = transform * transform.rotate_y(2 * std::numbers::pi * animation(4));
+    glUniformMatrix4fv(context->uniform_transform, 1, GL_FALSE, transform.format_gl());
 
     glBindVertexArray(context->vao);
     glDrawElements(GL_TRIANGLES, triangles * 3, GL_UNSIGNED_SHORT, NULL);
